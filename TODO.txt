@@ -3,3 +3,4 @@ fix inconsistent fonts and sizes'
 add tooltips to buttons?
 fix engine not working anymore after mate
 add player data? eventually?
+add options to select player elo and TC
