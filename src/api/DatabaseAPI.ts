@@ -1,5 +1,6 @@
 import Winrate from "../classes/Winrate"
 
+
 export default class DatabaseAPI{
 
     private static instance : DatabaseAPI | null = null
