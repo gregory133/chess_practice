@@ -55,8 +55,8 @@ export default class DatabaseAPI{
     }
 
 
-    /**returns a promise that resolves into the SAN of a move returned by Lichess' Masters Database
-     * for the given fen
+    /**returns a promise that resolves into the SAN of a move returned by Lichess' Database
+     * defined for the given settings for the given fen
      */
     public getRandomResponse(fen:string, database : 'lichess'|'masters', options? : any) : Promise<string>{
 

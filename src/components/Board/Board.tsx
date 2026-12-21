@@ -28,7 +28,7 @@ export default function Board() {
 	} = useContext(BoardContext)!
 	const [isFlipped, setIsFlipped] = useState(false)
 
-	const {database} = useContext(SettingsContext)!
+	const {database, timeControls} = useContext(SettingsContext)!
 
 	useEffect(()=>{
 		document.addEventListener('keydown', (event)=>{

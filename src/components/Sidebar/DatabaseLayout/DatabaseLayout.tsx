@@ -2,14 +2,11 @@ import { useContext, useEffect, useState } from 'react'
 import styles from './DatabaseLayout.module.scss'
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
 import { BoardContext, SettingsContext } from '../../../App'
-import { HIGHTLIGHTED_COLOR, HOVERED_COLOR, UNHIGHLIGHTED_COLOR } from '../../../classes/Constants';
 import HightlightableButton from '../../HighlightableButton/HightlightableButton';
 import Slider from '@mui/material/Slider';
-import { Dictionary } from 'typescript-collections';
 
-type Rating = 0 | 1000 | 1200 | 1400 | 1600 | 1800 | 2000 | 2200 | 2500
-const timeControls = [0, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500]
-
+// const ratings = [0, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500]
+type TimeControls = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence'
 
 const formControlLabelSx = {
     "& .MuiFormControlLabel-label": {
@@ -32,10 +29,11 @@ const marks = [
 
 export default function DatabaseLayout() {
 
-    const {database, setDatabase} = useContext(SettingsContext)!
+    const {database, setDatabase, timeControls, setTimeControls} = useContext(SettingsContext)!
 
     const [minRatingSliderVal, setMinRatingSliderVal] = useState(5)
     const [maxRatingSliderVal, setMaxRatingSliderVal] = useState(8)
+
 
     function onChangeSelectedDatabase(event:any){
         const newVal = event.target.value as 'lichess' | 'masters'
@@ -50,6 +48,22 @@ export default function DatabaseLayout() {
         setMaxRatingSliderVal(newValue[1])
 
     }
+
+    function toggleTimeControl(timeControl:TimeControls){
+
+        if (!timeControls.includes(timeControl)){
+            setTimeControls((prev:any) => [...prev, timeControl])
+        }
+        else{
+            setTimeControls((prev:any) => prev.filter((item:any) => item !== timeControl))
+        }
+    }
+
+    // useEffect(()=>{
+    //     console.log(minRatingSliderVal, maxRatingSliderVal)
+    // }, [minRatingSliderVal, maxRatingSliderVal])
+
+    
 
     return (
         <div className={styles.main}>
@@ -78,12 +92,24 @@ export default function DatabaseLayout() {
 
                     <div className={styles.timeControls}>
                     
-                        <HightlightableButton isActivated={false} text='💥' onClick={()=>{}}/>
-                        <HightlightableButton isActivated={false} text='🔫' onClick={()=>{}}/>
-                        <HightlightableButton isActivated={false} text='🔥' onClick={()=>{}}/>
-                        <HightlightableButton isActivated={false} text='🐇' onClick={()=>{}}/>
-                        <HightlightableButton isActivated={false} text='🐢' onClick={()=>{}}/>
-                        <HightlightableButton isActivated={false} text='📨' onClick={()=>{}}/>
+                        <HightlightableButton isActivated={timeControls.includes('ultraBullet')} text='💥' 
+                        onClick={()=>{toggleTimeControl('ultraBullet')}} hoverText='UltraBullet'/>
+
+                        <HightlightableButton isActivated={timeControls.includes('bullet')} text='🔫' 
+                        onClick={()=>{toggleTimeControl('bullet')}} hoverText='Bullet'/>
+
+                        <HightlightableButton isActivated={timeControls.includes('blitz')} text='🔥' 
+                        onClick={()=>{toggleTimeControl('blitz')}} hoverText='Blitz'/>
+
+                        <HightlightableButton isActivated={timeControls.includes('rapid')} text='🐇' 
+                        onClick={()=>{toggleTimeControl('rapid')}} hoverText='Rapid'/>
+
+                        <HightlightableButton isActivated={timeControls.includes('classical')} text='🐢' 
+                        onClick={()=>{toggleTimeControl('classical')}} hoverText='Classical'/>
+
+                        <HightlightableButton isActivated={timeControls.includes('correspondence')} text='📨' 
+                        onClick={()=>{toggleTimeControl('correspondence')}} hoverText='Correspondence'/>
+
                     </div>
 
                     

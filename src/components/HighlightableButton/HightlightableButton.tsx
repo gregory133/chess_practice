@@ -5,7 +5,8 @@ import styles from './HightlightableButton.module.scss'
 interface Props{
     isActivated:boolean,
     text:string,
-    onClick: ()=>void
+    onClick: ()=>void,
+    hoverText: string
 }
 
 export default function HightlightableButton(props:Props) {
@@ -13,7 +14,7 @@ export default function HightlightableButton(props:Props) {
     const [isButtonHovered, setIsButtonHovered] = useState(false)
     
     return (
-        <div className={styles.button} onMouseEnter={()=>setIsButtonHovered(true)} 
+        <div title={props.hoverText} className={styles.button} onMouseEnter={()=>setIsButtonHovered(true)} 
         onMouseLeave={()=>setIsButtonHovered(false)} onClick={props.onClick} style={{
             backgroundColor: props.isActivated 
                 ? HIGHTLIGHTED_COLOR 

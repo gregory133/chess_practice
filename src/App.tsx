@@ -6,11 +6,10 @@ import * as cg from 'chessground/types.js';
 import usePositionList from './hooks/usePositionList';
 import Navbar from './components/Navbar/Navbar';
 import MovesBar from './components/MovesBar/MovesBar';
-import Playrate from './classes/Playrate';
-import Winrate from './classes/Winrate';
-import DatabaseAPI from './api/DatabaseAPI';
 import Stockfish from './components/Stockfish/Stockfish';
 import ChessUtil from './classes/ChessUtil';
+
+type TimeControls = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence'
 
 /**interface representing the variables associated with the chess board*/
 interface BoardContextInterface{
@@ -29,6 +28,8 @@ interface BoardContextInterface{
 interface SettingsContextInterface{
 	database : 'masters' | 'lichess',
 	setDatabase  : (val : 'masters' | 'lichess') => void
+	timeControls: TimeControls[],
+	setTimeControls : any
 }
 
 export const BoardContext = createContext<null | BoardContextInterface>(null)
@@ -44,6 +45,8 @@ export default function App() {
 	}
 	= usePositionList(ChessUtil.STARTING_POS)
 
+	const [timeControls, setTimeControls] = useState<TimeControls[]>(['blitz', 'rapid', 'classical', 'correspondence'])
+    
 	const [database, setDatabase] = useState<'masters' | 'lichess'>(DEFAULT_DATABASE)
 	const [isEditModeActive, setIsEditModeActive] = useState(false)
 	
@@ -52,7 +55,9 @@ export default function App() {
 		
 	}, [])
 
-	
+	useEffect(()=>{
+        console.log(timeControls)
+    }, [timeControls])
 
 	function addPositionListKeyListeners(){
 
@@ -68,7 +73,8 @@ export default function App() {
 
 	return (
 
-		<SettingsContext.Provider value={{database: database, setDatabase: setDatabase}}>
+		<SettingsContext.Provider value={{database: database, setDatabase: setDatabase, 
+		timeControls:timeControls, setTimeControls:setTimeControls}}>
 		<BoardContext.Provider value={{fen:positionList[cursor], addMove, cursor, positionList
 			,reset, isEditModeActive, setIsEditModeActive, removeAfter, colorCanMove
 		}}>
