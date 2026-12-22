@@ -1,0 +1,1 @@
+export type TimeControls = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence'

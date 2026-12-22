@@ -1,5 +1,11 @@
+import { TimeControls } from "../classes/GlobalTypes"
 import Winrate from "../classes/Winrate"
 
+export interface SearchSettings{
+    fen:string,
+    database:'lichess'|'masters',
+    timeControls:TimeControls[]
+}
 
 export default class DatabaseAPI{
 
@@ -58,7 +64,12 @@ export default class DatabaseAPI{
     /**returns a promise that resolves into the SAN of a move returned by Lichess' Database
      * defined for the given settings for the given fen
      */
-    public getRandomResponse(fen:string, database : 'lichess'|'masters', options? : any) : Promise<string>{
+    public getRandomResponse(searchSettings:SearchSettings) : Promise<string>{
+
+        console.log(searchSettings)
+
+        const fen = searchSettings.fen
+        const database = searchSettings.database
 
         return new Promise((resolve, reject)=>{
 

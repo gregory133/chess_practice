@@ -8,8 +8,9 @@ import Navbar from './components/Navbar/Navbar';
 import MovesBar from './components/MovesBar/MovesBar';
 import Stockfish from './components/Stockfish/Stockfish';
 import ChessUtil from './classes/ChessUtil';
+import type { TimeControls } from './classes/GlobalTypes'
 
-type TimeControls = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence'
+
 
 /**interface representing the variables associated with the chess board*/
 interface BoardContextInterface{
@@ -25,7 +26,7 @@ interface BoardContextInterface{
 }
 
 /**interface representing the variables associated with the user settings*/
-interface SettingsContextInterface{
+export interface SettingsContextInterface{
 	database : 'masters' | 'lichess',
 	setDatabase  : (val : 'masters' | 'lichess') => void
 	timeControls: TimeControls[],
@@ -38,7 +39,6 @@ export const SettingsContext = createContext<null | SettingsContextInterface>(nu
 export default function App() {
 
 	const DEFAULT_DATABASE = 'masters'
-	
 
 	const {addMove, positionList, cursor, navigateBack, navigateForward, reset, removeAfter,
 		colorCanMove
@@ -55,9 +55,9 @@ export default function App() {
 		
 	}, [])
 
-	useEffect(()=>{
-        console.log(timeControls)
-    }, [timeControls])
+	// useEffect(()=>{
+    //     console.log(timeControls)
+    // }, [timeControls])
 
 	function addPositionListKeyListeners(){
 

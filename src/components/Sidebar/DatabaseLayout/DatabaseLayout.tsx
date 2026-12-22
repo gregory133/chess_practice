@@ -4,10 +4,9 @@ import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
 import { BoardContext, SettingsContext } from '../../../App'
 import HightlightableButton from '../../HighlightableButton/HightlightableButton';
 import Slider from '@mui/material/Slider';
+import type { TimeControls } from '../../../classes/GlobalTypes';
 
 // const ratings = [0, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500]
-type TimeControls = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence'
-
 const formControlLabelSx = {
     "& .MuiFormControlLabel-label": {
         fontWeight: 500,

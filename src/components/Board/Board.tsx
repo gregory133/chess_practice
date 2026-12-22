@@ -13,6 +13,7 @@ import { use, useContext, useEffect, useRef, useState } from 'react';
 import DatabaseAPI from '../../api/DatabaseAPI';
 import { BoardContext, SettingsContext } from '../../App';
 
+import { SearchSettings } from '../../api/DatabaseAPI';
 
 export default function Board() {
 
@@ -53,7 +54,9 @@ export default function Board() {
 	/**called to make the engine move when it is its turn */
 	function makeEngineMove(){
 
-		DatabaseAPI.getInstance()?.getRandomResponse(fen, database)
+		const searchSettings : SearchSettings = {fen:fen, database:database, timeControls:timeControls}
+
+		DatabaseAPI.getInstance()?.getRandomResponse(searchSettings)
 		.then(move=>{
 
 			if (move == ''){
